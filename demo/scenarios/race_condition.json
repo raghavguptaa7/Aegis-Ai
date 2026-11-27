@@ -1,0 +1,23 @@
+{
+  "scenario": "race_condition",
+  "description": "Two concurrent requests cause inventory count corruption",
+  "severity": "high",
+  "trigger": {
+    "type": "concurrent",
+    "endpoints": [
+      {"method": "POST", "url": "/api/inventory/purchase", "payload": {"item_id": "A1", "qty": 1}},
+      {"method": "POST", "url": "/api/inventory/purchase", "payload": {"item_id": "A1", "qty": 1}}
+    ],
+    "concurrency": 10,
+    "delay_ms": 50
+  },
+  "expected_symptoms": {
+    "metrics": ["data_integrity_violations", "inventory_count_mismatch"],
+    "logs": ["AssertionError: inventory cannot be negative"],
+    "status_codes": [200, 500]
+  },
+  "bug_location": "backend/target_app/inventory_service.py",
+  "buggy_code_snippet": "inventory[item_id] -= qty  # Not thread-safe",
+  "expected_fix": "Add threading.Lock() or database transaction",
+  "validation_test": "inventory_consistent_after_concurrent_requests.py"
+}

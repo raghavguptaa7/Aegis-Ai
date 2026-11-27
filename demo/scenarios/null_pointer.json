@@ -1,0 +1,20 @@
+{
+  "scenario": "null_pointer",
+  "description": "User profile fetch without null check causes 500 error",
+  "severity": "medium",
+  "trigger": {
+    "type": "endpoint",
+    "method": "GET",
+    "url": "/api/user/profile",
+    "params": {"user_id": "non_existent_123"}
+  },
+  "expected_symptoms": {
+    "metrics": ["error_rate_increased"],
+    "logs": ["AttributeError: 'NoneType' object has no attribute 'name'"],
+    "status_codes": [500]
+  },
+  "bug_location": "backend/target_app/user_service.py",
+  "buggy_code_snippet": "return user.name.upper()  # user could be None",
+  "expected_fix": "Add null check: if user is not None",
+  "validation_test": "null_user_returns_404.py"
+}

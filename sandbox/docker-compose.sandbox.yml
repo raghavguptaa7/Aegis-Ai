@@ -1,0 +1,9 @@
+version: "3.9"
+services:
+  sandbox:
+    build:
+      context: ..
+      dockerfile: sandbox/Dockerfile.test
+    command: pytest target_app/tests
+    volumes:
+      - ..:/app

@@ -1,0 +1,20 @@
+{
+  "scenario": "memory_leak",
+  "description": "Simulates unbounded list growth causing OOM errors",
+  "severity": "high",
+  "trigger": {
+    "type": "endpoint",
+    "method": "POST",
+    "url": "/api/process",
+    "payload": {"data": "large_data_chunk", "repeat": 1000}
+  },
+  "expected_symptoms": {
+    "metrics": ["memory_usage > 90%", "heap_size_growing"],
+    "logs": ["OutOfMemoryError", "GC overhead limit exceeded"],
+    "status_codes": [500]
+  },
+  "bug_location": "backend/target_app/process_service.py",
+  "buggy_code_snippet": "cache.append(data)  # Never cleared",
+  "expected_fix": "Add LRU cache or periodic cleanup",
+  "validation_test": "memory_usage_stable_after_fix.py"
+}

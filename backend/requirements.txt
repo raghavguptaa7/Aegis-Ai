@@ -1,0 +1,56 @@
+# Core Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-dotenv==1.0.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# Database & Cache
+sqlalchemy==2.0.23
+alembic==1.13.1
+redis==5.0.1
+asyncpg==0.29.0
+
+
+# LLM (Free Models Only)
+google-generativeai==0.3.0  # gemini-3-flash, gemini-2.5-flash-lite, gemma-3-27b
+
+# Docker & Infrastructure
+docker==6.1.3
+kubernetes==28.1.0
+
+# Monitoring & Observability
+opentelemetry-api==1.25.0
+opentelemetry-sdk==1.25.0
+opentelemetry-exporter-prometheus==0.46b0
+prometheus-client==0.24.1
+
+# GitHub Integration
+PyGithub==2.1.1
+gitpython==3.1.40
+
+# Background Jobs
+celery==5.3.4
+flower==2.0.1
+
+# Testing & Development
+pytest==7.4.3
+pytest-asyncio==0.21.1
+httpx==0.25.1
+pytest-cov==4.1.0
+
+# Utilities
+requests==2.31.0
+aiohttp==3.9.1
+psutil==5.9.6
+Jinja2==3.1.3
+click==8.1.7
+slack_sdk==3.39.0
+
+# Target App Dependencies
+flask==3.0.0
+gunicorn==21.2.0
+psycopg2-binary==2.9.9
+sqlalchemy-utils==0.41.1
+
+aiosqlite

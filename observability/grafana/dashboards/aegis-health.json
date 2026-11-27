@@ -1,0 +1,64 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Aegis Health Dashboard",
+    "timezone": "browser",
+    "schemaVersion": 38,
+    "version": 1,
+    "refresh": "5s",
+    "panels": [
+      {
+        "type": "timeseries",
+        "title": "Incident Detection & Resolution",
+        "gridPos": { "x": 0, "y": 0, "w": 12, "h": 7 },
+        "targets": [
+          {
+            "expr": "rate(aegis_incidents_total[5m])",
+            "legendFormat": "Incidents Detected",
+            "refId": "A"
+          },
+          {
+            "expr": "rate(aegis_incidents_resolved[5m])",
+            "legendFormat": "Incidents Resolved",
+            "refId": "B"
+          }
+        ]
+      },
+      {
+        "type": "timeseries",
+        "title": "Target Application Error Rate (%)",
+        "gridPos": { "x": 12, "y": 0, "w": 12, "h": 7 },
+        "targets": [
+          {
+            "expr": "aegis_target_error_rate",
+            "legendFormat": "Error Rate %",
+            "refId": "C"
+          }
+        ]
+      },
+      {
+        "type": "stat",
+        "title": "Healing Success Rate (%)",
+        "gridPos": { "x": 0, "y": 7, "w": 6, "h": 5 },
+        "targets": [
+          {
+            "expr": "avg(aegis_healing_success_rate) * 100",
+            "refId": "D"
+          }
+        ]
+      },
+      {
+        "type": "timeseries",
+        "title": "LLM Cost ($)",
+        "gridPos": { "x": 6, "y": 7, "w": 18, "h": 5 },
+        "targets": [
+          {
+            "expr": "aegis_llm_cost_dollars",
+            "legendFormat": "{{model}}",
+            "refId": "E"
+          }
+        ]
+      }
+    ]
+  }
+}
